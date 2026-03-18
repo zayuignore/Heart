@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Dark Love</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial;
+        }
+
+        body {
+            background: #0b0b0f;
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+
+        header {
+            padding: 50px 20px;
+        }
+
+        header h1 {
+            font-size: 34px;
+            color: #ff4d6d;
+            text-shadow: 0 0 10px #ff4d6d;
+        }
+
+        header p {
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+
+        /* BUTTON */
+
+        .btn {
+            margin-top: 25px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            background: #ff4d6d;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 0 15px #ff4d6d;
+        }
+
+        /* GALLERY */
+
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            border-radius: 10px;
+            filter: brightness(80%);
+        }
+
+        /* MEMORIES */
+
+        .memories {
+            padding: 20px;
+        }
+
+        .memory {
+            background: #15151d;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #000;
+        }
+
+        /* POPUP */
+
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-content {
+            background: #111;
+            color: #ff4d6d;
+            padding: 25px;
+            border-radius: 15px;
+            width: 85%;
+            box-shadow: 0 0 20px #ff4d6d;
+        }
+
+        .close {
+            float: right;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* HEART ANIMATION */
+
+        .heart {
+            position: fixed;
+            bottom: -10px;
+            animation: float 7s linear infinite;
+        }
+
+        @keyframes float {
+
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+
+        }
+
+        footer {
+            padding: 25px;
+            opacity: 0.7;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <h1>Bound by Heart❤️</h1>
+
+        <p>Wrapped in your love, forever</p>
+
+        <button class="btn" onclick="openLove()">Open your heart 💌</button>
+
+    </header>
+
+
+    <!-- PHOTO GALLERY -->
+
+    <section class="gallery">
+
+        <img src="zayu.jpg">
+        <img src="zayu.jpeg">
+        <img src="">
+        <img src="">
+
+    </section>
+
+
+    <!-- MEMORIES -->
+
+    <section class="memories">
+
+        <h2>𝗢𝘂𝗿 𝗛𝗲𝗮𝗿𝘁’𝘀 𝗗𝗶𝗮𝗿𝘆</h2>
+
+        <div class="memory">
+            <h3>𝗧𝘄𝗼 𝗦𝗼𝘂𝗹𝘀, 𝗢𝗻𝗲 𝗟𝗼𝘃𝗲</h3>
+            <p>Every glance, every touch, every heartbeat whispers that we are meant to be. No matter where life takes
+                us, our hearts remain one, writing a story of endless love together.❤️</p>
+        </div>
+
+
+
+        <div class="Our Heart’s Diary">
+            <h3>𝗙𝗼𝗿𝗲𝘃𝗲𝗿 𝗧𝗼𝗴𝗲𝘁𝗵𝗲𝗿</h3>
+            <p>In every heartbeat, in every breath, it’s always you. From the first spark to our last sunset, I’ll be
+                holding your hand forever. ❤️.</p>
+        </div>
+
+    </section>
+
+
+    <!-- LOVE POPUP -->
+
+    <div id="lovePopup" class="popup">
+
+        <div class="popup-content">
+
+            <span class="close" onclick="closeLove()">×</span>
+
+            <h2>LOVE YOU ❤️</h2>
+
+            <p>
+
+                𝗜𝗻 𝘁𝗵𝗶𝘀 𝗰𝗼𝘀𝗺𝗶𝗰 𝗱𝗮𝗻𝗰𝗲, 𝘄𝗵𝗲𝗿𝗲 𝘀𝘁𝗮𝗿𝗱𝘂𝘀𝘁 𝗶𝘀 𝘁𝗵𝗲 𝘁𝗮𝗽𝗲𝘀𝘁𝗿𝘆 𝗼𝗳
+                𝗼𝘂𝗿 𝘀𝗵𝗮𝗿𝗲𝗱 𝗲𝘅𝗶𝘀𝘁𝗲𝗻𝗰𝗲, 𝗺𝘆 𝗹𝗼𝘃𝗲 𝗳𝗼𝗿 𝘆𝗼𝘂 𝗵𝗮𝘀 𝗻𝗼 𝗯𝗼𝘂𝗻𝗱𝗮𝗿𝗶𝗲𝘀.
+                𝗬𝗼𝘂 𝗮𝗿𝗲 𝘁𝗵𝗲 𝗴𝗲𝗻𝘁𝗹𝗲 𝘄𝗵𝗶𝘀𝗽𝗲𝗿 𝗼𝗳 𝘁𝗵𝗲 𝘄𝗶𝗻𝗱 𝘁𝗵𝗮𝘁 𝘀𝗼𝗼𝘁𝗵𝗲𝘀 𝗺𝘆
+                𝘀𝗼𝘂𝗹 𝗮𝗻𝗱 𝘁𝗵𝗲 𝗯𝗿𝗶𝗴𝗵𝘁 𝘀𝘁𝗮𝗿 𝘁𝗵𝗮𝘁 𝗴𝘂𝗶𝗱𝗲𝘀 𝗺𝗲 𝘁𝗵𝗿𝗼𝘂𝗴𝗵 𝘁𝗵𝗲
+                𝗱𝗮𝗿𝗸𝗲𝘀𝘁 𝗻𝗶𝗴𝗵𝘁𝘀. 𝗘𝘃𝗲𝗿𝘆 𝗺𝗼𝗺𝗲𝗻𝘁 𝘄𝗶𝘁𝗵 𝘆𝗼𝘂 𝗶𝘀 𝗮 𝗽𝗿𝗲𝗰𝗶𝗼𝘂𝘀 𝗴𝗲𝗺,
+                𝗺𝗼𝗿𝗲 𝘃𝗮𝗹𝘂𝗮𝗯𝗹𝗲 𝘁𝗵𝗮𝗻 𝗮𝗹𝗹 𝘁𝗵𝗲 𝘁𝗿𝗲𝗮𝘀𝘂𝗿𝗲𝘀 𝗶𝗻 𝘁𝗵𝗲 𝘂𝗻𝗶𝘃𝗲𝗿𝘀𝗲. 𝗜
+                𝗳𝗶𝗻𝗱 𝗺𝘆 𝗽𝗲𝗮𝗰𝗲 𝗶𝗻 𝘆𝗼𝘂𝗿 𝗲𝗺𝗯𝗿𝗮𝗰𝗲, 𝗮𝗻𝗱 𝗺𝘆 𝗷𝗼𝘆 𝗶𝗻 𝘆𝗼𝘂𝗿 𝘀𝗺𝗶𝗹𝗲.
+                𝗟𝗲𝘁 𝘁𝗵𝗶𝘀 𝘀𝗽𝗮𝗰𝗲, 𝗮𝗻𝗱 𝘁𝗵𝗲 𝗺𝗲𝘀𝘀𝗮𝗴𝗲 𝗶𝘁 𝗵𝗼𝗹𝗱𝘀, 𝗯𝗲 𝗮 𝘁𝗲𝘀𝘁𝗮𝗺𝗲𝗻𝘁
+                𝘁𝗼 𝗮 𝗹𝗼𝘃𝗲 𝘁𝗵𝗮𝘁 𝗶𝘀 𝗱𝗲𝗲𝗽𝗲𝗿 𝘁𝗵𝗮𝗻 𝘁𝗵𝗲 𝘀𝗲𝗮 𝗮𝗻𝗱 𝗺𝗼𝗿𝗲 𝘃𝗮𝘀𝘁 𝘁𝗵𝗮𝗻
+                𝘁𝗵𝗲 𝘀𝗸𝘆. 𝗪𝗲 𝗮𝗿𝗲 𝗶𝗻𝘁𝗲𝗿𝘁𝘄𝗶𝗻𝗲𝗱 𝗯𝘆 𝗮𝗻 𝗲𝘁𝗵𝗲𝗿𝗲𝗮𝗹 𝘁𝗵𝗿𝗲𝗮𝗱 𝘁𝗵𝗮𝘁 𝗻𝗼
+                𝘁𝗶𝗺𝗲 𝗰𝗮𝗻 𝘀𝗲𝘃𝗲𝗿. 𝗙𝗼𝗿𝗲𝘃𝗲𝗿 𝗶𝘀𝗻'𝘁 𝗹𝗼𝗻𝗴 𝗲𝗻𝗼𝘂𝗴𝗵 𝘁𝗼 𝗲𝘅𝗽𝗿𝗲𝘀𝘀 𝘁𝗵𝗲
+                𝗱𝗲𝗽𝘁𝗵𝘀 𝗼𝗳 𝗺𝘆 𝗱𝗲𝘃𝗼𝘁𝗶𝗼𝗻, 𝗯𝘂𝘁 𝗲𝘃𝗲𝗿𝘆 𝗵𝗲𝗮𝗿𝘁𝗯𝗲𝗮𝘁 𝘄𝗶𝗹𝗹 𝘁𝗿𝘆. 𝗜
+                𝗼𝗳𝗳𝗲𝗿 𝘆𝗼𝘂 𝗺𝘆 𝗲𝘃𝗲𝗿𝘆𝘁𝗵𝗶𝗻𝗴, 𝗻𝗼𝘄 𝗮𝗻𝗱 𝗲𝘁𝗲𝗿𝗻𝗮𝗹𝗹𝘆.
+
+                𝗬𝗼𝘂 𝗮𝗿𝗲 𝗺𝘆 𝗵𝗲𝗮𝗿𝘁, 
+                𝗺𝘆 𝗽𝗲𝗮𝗰𝗲, 
+                𝗺𝘆 𝗳𝗼𝗿𝗲𝘃𝗲𝗿.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+
+        Made with ❤️ for my love
+
+    </footer>
+
+
+    <script>
+
+        /* POPUP */
+
+        function openLove() {
+            document.getElementById("lovePopup").style.display = "flex";
+        }
+
+        function closeLove() {
+            document.getElementById("lovePopup").style.display = "none";
+        }
+
+        /* FLOATING HEARTS */
+
+        setInterval(function () {
+
+            let heart = document.createElement("div");
+
+            heart.className = "heart";
+
+            heart.innerHTML = "❤️";
+
+            heart.style.left = Math.random() * 100 + "vw";
+
+            heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => { heart.remove() }, 7000);
+
+        }, 500);
+
+
+
+    </script>
+
+</body>
+
+</html>
